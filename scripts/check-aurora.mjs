@@ -78,7 +78,14 @@ const [threeDay, outlook27] = await Promise.all([
 // the home location's outlook drives the trigger.
 const outlooks = new Map();
 for (const loc of ctx.LOCATIONS) {
-  const cloudMap = await ctx.fetchNightlyCloudCover(loc.lat, loc.lon, 16);
+  // Cloud cover is a non-essential enrichment (Open-Meteo). A blip there must not
+  // block the Kp-driven alert, so degrade to "no forecast" instead of crashing.
+  let cloudMap = new Map();
+  try {
+    cloudMap = await ctx.fetchNightlyCloudCover(loc.lat, loc.lon, 16);
+  } catch (err) {
+    console.error(`Cloud-cover fetch failed for ${loc.name} (${err.message}) — continuing without it.`);
+  }
   outlooks.set(loc.id, ctx.buildNightlyOutlook({ threeDay, outlook27, cloudMap, location: loc, today }));
 }
 const homeOutlook = outlooks.get(home.id);
