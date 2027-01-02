@@ -1,0 +1,12 @@
+{
+  "available": true,
+  "fetched_at": "2027-01-02T01:18:59.165Z",
+  "k_aus": {
+    "index": 2,
+    "valid_time": "2027-01-02 00:00:00",
+    "analysis_time": "2027-01-02 01:15:13"
+  },
+  "alert": null,
+  "watch": null,
+  "outlook": null
+}
